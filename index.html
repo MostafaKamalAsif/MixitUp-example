@@ -1,0 +1,88 @@
+npx create-react-app mixitup-react-demo
+cd mixitup-react-demo // use in bash
+ npm install mixitup
+
+Project structure
+src/
+ ├── components/
+ │    └── MixItUpGallery.jsx
+ ├── App.jsx
+ └── index.js
+
+
+
+🧩 MixItUpGallery.jsx — Main Component
+
+This component handles:
+
+Setting up a container for MixItUp.
+
+Initializing MixItUp with useEffect.
+
+Providing buttons for filtering.
+
+Rendering mixable items.
+
+import React, { useEffect, useRef } from "react";
+import mixitup from "mixitup";
+
+const MixItUpGallery = () => {
+  // useRef to get the container DOM element later
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    // ✅ Initialize MixItUp only after component mounts
+    // containerRef.current is the <div> that holds all mix items
+    if (containerRef.current) {
+      mixitup(containerRef.current, {
+        animation: {
+          duration: 300, // control animation speed (milliseconds)
+        },
+      });
+    }
+  }, []); // empty array means run this only once
+
+  return (
+    <div className="p-4">
+      {/* ✅ Filter Buttons */}
+      {/* Each button filters items with the specified data-filter value */}
+      <div className="mb-4 flex gap-3">
+        <button className="mixitup-control bg-gray-200 p-2" data-filter="all">
+          All
+        </button>
+        <button className="mixitup-control bg-gray-200 p-2" data-filter=".web">
+          Web
+        </button>
+        <button className="mixitup-control bg-gray-200 p-2" data-filter=".design">
+          Design
+        </button>
+      </div>
+
+      {/* ✅ MixItUp Container */}
+      {/* All items inside this container can be filtered */}
+      <div
+        ref={containerRef} // attaching our ref
+        className="mix-container grid grid-cols-2 md:grid-cols-3 gap-3"
+      >
+        {/* Each item must have class "mix" and a category class */}
+        <div className="mix web bg-blue-200 p-4 rounded text-center shadow">
+          🌐 Web Project 1
+        </div>
+
+        <div className="mix design bg-green-200 p-4 rounded text-center shadow">
+          🎨 Design Project 1
+        </div>
+
+        <div className="mix web bg-blue-200 p-4 rounded text-center shadow">
+          🌐 Web Project 2
+        </div>
+
+        <div className="mix design bg-green-200 p-4 rounded text-center shadow">
+          🎨 Design Project 2
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default MixItUpGallery;
